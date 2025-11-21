@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="54dp"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"
+    android:gravity="center_vertical">
+
+    <TextView
+        android:id="@+id/txtCodigoItemCli"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="CLI001"
+        android:textColor="#222222"
+        android:textSize="16sp"/>
+
+    <TextView
+        android:id="@+id/txtDescripcionItemCli"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="2"
+        android:text="Coca Cola Peru S.A."
+        android:textColor="#222222"
+        android:textSize="16sp"/>
+
+    <TextView
+        android:id="@+id/txtEstadoItemCli"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Activo"
+        android:textColor="#020202"
+        android:background="#D4AF37"
+        android:minWidth="72dp"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:textSize="16sp"/>
+</LinearLayout>

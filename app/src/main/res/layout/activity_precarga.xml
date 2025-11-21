@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@drawable/precargafondo">
+
+    <!-- Logo de la empresa -->
+    <ImageView
+        android:id="@+id/logo"
+        android:layout_width="500dp"
+        android:layout_height="500dp"
+        android:src="@drawable/logo"
+        android:contentDescription="@string/logo_descripcion"
+        android:layout_marginBottom="30dp" />
+
+    <!-- Frase de la empresa -->
+    <TextView
+        android:id="@+id/frase_empresa"
+        android:layout_width="450dp"
+        android:layout_height="100dp"
+        android:text="@string/frase_empresa"
+        android:textSize="25sp"
+        android:textColor="#B4BD8C"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="20dp"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp" />
+
+    <!-- Círculo de carga -->
+    <ProgressBar
+        android:id="@+id/progress_circular"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:indeterminate="true"/>
+
+</LinearLayout>

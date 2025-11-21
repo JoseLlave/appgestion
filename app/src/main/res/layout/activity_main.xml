@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:background="@drawable/fondologin">
+
+    <!-- CONTENEDOR CUADRADO -->
+    <LinearLayout
+        android:id="@+id/contenedor_login"
+        android:layout_width="650dp"
+        android:layout_height="730dp"
+        android:orientation="vertical"
+        android:padding="25dp"
+        android:background="@drawable/borde_dorado"
+        android:gravity="center_horizontal">
+
+        <!-- LÍNEA NEGRA SUPERIOR -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:background="#000000" />
+
+        <!-- LOTTIE ANIMATION -->
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/lottieRobot"
+            android:layout_width="250dp"
+            android:layout_height="250dp"
+            app:lottie_fileName="robot1.json"
+            app:lottie_loop="true"
+            app:lottie_autoPlay="true"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"/>
+
+        <!-- TÍTULO -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="INICIAR SESIÓN"
+            android:textSize="40sp"
+            android:textStyle="bold"
+            android:textColor="#000000"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/titulo_dash"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- CAMPO USUARIO -->
+        <EditText
+            android:id="@+id/usuario"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:hint="Usuario"
+            android:textSize="22dp"
+            android:padding="15dp"
+            android:background="@drawable/borde_dorado_campos"
+            android:textColor="#000000"
+            android:textColorHint="#666666"
+            android:drawableLeft="@drawable/usuario"
+            android:drawablePadding="15dp"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- CAMPO CONTRASEÑA con OJITO -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:background="@drawable/borde_dorado_campos"
+            android:layout_marginBottom="25dp">
+
+            <EditText
+                android:id="@+id/contrasena"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:hint="Contraseña"
+                android:textSize="22dp"
+                android:padding="15dp"
+                android:background="@android:color/transparent"
+                android:inputType="textPassword"
+                android:textColor="#000000"
+                android:textColorHint="#666666"
+                android:drawableLeft="@drawable/candado"
+                android:drawablePadding="15dp"
+                android:layout_toLeftOf="@id/eyeButton"/>
+
+            <ImageView
+                android:id="@+id/eyeButton"
+                android:layout_width="55dp"
+                android:layout_height="55dp"
+                android:layout_alignParentRight="true"
+                android:layout_marginRight="28dp"
+                android:padding="8dp"
+                android:src="@drawable/ojito" />
+        </RelativeLayout>
+
+        <!-- BOTÓN DORADO -->
+        <LinearLayout
+            android:id="@+id/btn_ingresar"
+            android:layout_width="match_parent"
+            android:layout_height="75dp"
+            android:background="@drawable/boton_dorado"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="10dp"
+            android:layout_marginBottom="25dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ingresar"
+                android:textSize="25sp"
+                android:textColor="#EBE5BB"
+                android:layout_marginRight="15dp"/>
+
+            <ImageView
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:src="@drawable/ingresar" />
+        </LinearLayout>
+
+        <!-- OLVIDASTE CONTRASEÑA -->
+        <TextView
+            android:id="@+id/olvide"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="¿Olvidaste tu contraseña?"
+            android:textColor="#040404"
+            android:textSize="20sp"
+            android:layout_marginTop="10dp"/>
+
+    </LinearLayout>
+
+</RelativeLayout>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="600dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_black_gold_dialog"
+    android:padding="24dp">
+
+    <!-- BOTÓN X DORADO -->
+    <ImageButton
+        android:id="@+id/btnCerrarDialogCliente"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_alignParentEnd="true"
+        android:background="@android:color/transparent"
+        android:src="@drawable/ic_close_gold"
+        android:contentDescription="Cerrar"
+        android:padding="8dp" />
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/btnCerrarDialogCliente">
+
+        <!-- TÍTULO DORADO -->
+        <TextView
+            android:id="@+id/txtDialogTituloCliente"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Seleccionar Cliente"
+            android:textAlignment="center"
+            android:textColor="#D4AF37"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:paddingBottom="18dp"/>
+
+        <!-- BUSCADOR -->
+        <EditText
+            android:id="@+id/edtBuscarDialogCliente"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Buscar cliente..."
+            android:background="@drawable/bg_black_gold_edittext"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#CCCCCC"
+            android:paddingStart="16dp"
+            android:textSize="20sp"/>
+
+        <!-- CABECERA -->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="20dp">
+
+            <TextView
+                android:layout_width="120dp"
+                android:layout_height="wrap_content"
+                android:text="Código"
+                android:textColor="#D4AF37"
+                android:textStyle="bold"
+                android:textSize="18sp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Nombre"
+                android:textColor="#D4AF37"
+                android:textStyle="bold"
+                android:textSize="18sp"/>
+        </LinearLayout>
+
+        <!-- LISTA -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvDialogClientes"
+            android:layout_width="match_parent"
+            android:layout_height="320dp"
+            android:paddingTop="6dp"/>
+
+        <!-- BOTONES -->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:paddingTop="20dp"
+            android:weightSum="2">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCancelarDialogCliente"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="48dp"
+                android:text="Cancelar"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="#000000"
+                app:rippleColor="#222222"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSeleccionarDialogCliente"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="48dp"
+                android:text="Seleccionar"
+                android:layout_marginStart="14dp"
+                android:textSize="18sp"
+                android:textColor="#000000"
+                app:backgroundTint="#D4AF37"
+                app:rippleColor="#FFC107"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</RelativeLayout>

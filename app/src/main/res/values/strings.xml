@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">appgestion</string>
+
+    <string name="logo_descripcion">Logo de la empresa</string>
+    <string name="frase_empresa">Donde la claridad guía cada proyecto y el equilibrio impulsa cada logro. </string>
+
+
+    <string name="titulo_mantenimiento">Mantenimiento de Publicidad</string>
+    <string name="salir">Salir</string>
+
+    <string name="agregar">Agregar</string>
+    <string name="modificar">Modificar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="inactivar">Inactivar</string>
+    <string name="reactivar">Reactivar</string>
+    <string name="buscar">Buscar</string>
+
+    <string name="buscar_hint">Buscar por código o nombre...</string>
+
+    <string name="codigo">Código *</string>
+    <string name="nombre_publicidad">Nombre de Publicidad *</string>
+    <string name="cliente">Cliente *</string>
+    <string name="departamento">Departamento</string>
+    <string name="zona">Zona *</string>
+    <string name="calle_ubicacion">Calle de Ubicación *</string>
+    <string name="estado_registro">Estado de Registro</string>
+
+    <string name="guardar">Guardar</string>
+    <string name="cancelar">Cancelar</string>
+
+
+</resources>
