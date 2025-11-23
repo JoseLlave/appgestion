@@ -5,4 +5,9 @@
     <color name="gold">#D4AF37</color>
     <color name="gray">#9E9E9E</color>
     <color name="red">#F44336</color>
+    <color name="notification_success">#4CAF50</color>
+    <color name="notification_error">#F44336</color>
+    <color name="notification_warning">#FF9800</color>
+    <color name="notification_info">#2196F3</color>
+    <color name="notification_loading">#D4AF37</color>
 </resources>

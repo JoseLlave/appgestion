@@ -1,10 +1,15 @@
 package com.example.appgestion
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
+import android.view.Gravity
+import android.view.LayoutInflater
+import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -92,8 +97,7 @@ class MainActivity : AppCompatActivity() {
     private fun setupOlvideContrasena() {
         val olvideContrasena = findViewById<android.widget.TextView>(R.id.olvide)
         olvideContrasena.setOnClickListener {
-            // Por ahora solo mensaje
-            Toast.makeText(this, "Contacte al administrador para recuperar su contraseña", Toast.LENGTH_LONG).show()
+            showBeautifulNotification("Contacte al administrador para recuperar su contraseña", NotificationType.INFO)
         }
     }
 
@@ -108,12 +112,14 @@ class MainActivity : AppCompatActivity() {
         // Validaciones básicas
         if (email.isEmpty()) {
             editTextUsuario.error = "Ingrese su email"
+            showBeautifulNotification("Por favor, ingrese su email", NotificationType.WARNING)
             Log.d("LOGIN_DEBUG", "Email vacío")
             return
         }
 
         if (contrasena.isEmpty()) {
             editTextContrasena.error = "Ingrese su contraseña"
+            showBeautifulNotification("Por favor, ingrese su contraseña", NotificationType.WARNING)
             Log.d("LOGIN_DEBUG", "Contraseña vacía")
             return
         }
@@ -121,12 +127,13 @@ class MainActivity : AppCompatActivity() {
         // Validar formato de email
         if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             editTextUsuario.error = "Ingrese un email válido"
+            showBeautifulNotification("El formato del email no es válido", NotificationType.WARNING)
             Log.d("LOGIN_DEBUG", "Email inválido")
             return
         }
 
-        // Mostrar progreso
-        Toast.makeText(this, "Iniciando sesión...", Toast.LENGTH_SHORT).show()
+        // Mostrar progreso bonito
+        showBeautifulNotification("Iniciando sesión...", NotificationType.LOADING)
 
         // Firebase Authentication
         auth.signInWithEmailAndPassword(email, contrasena)
@@ -135,7 +142,7 @@ class MainActivity : AppCompatActivity() {
                     // Login exitoso
                     Log.d("LOGIN_DEBUG", "Login Firebase exitoso")
                     val user = auth.currentUser
-                    Toast.makeText(this, "Bienvenido ${user?.email}", Toast.LENGTH_SHORT).show()
+                    showBeautifulNotification("¡Bienvenido ${user?.email}!", NotificationType.SUCCESS)
                     goToDashboard()
                 } else {
                     // Login fallido
@@ -149,14 +156,88 @@ class MainActivity : AppCompatActivity() {
                             "Demasiados intentos. Espere unos minutos"
                         else -> "Error al iniciar sesión. Verifique sus credenciales"
                     }
-                    Toast.makeText(this, errorMessage, Toast.LENGTH_LONG).show()
+                    showBeautifulNotification(errorMessage, NotificationType.ERROR)
                 }
             }
     }
 
     private fun goToDashboard() {
-        val intent = Intent(this, Dashboard::class.java)
-        startActivity(intent)
-        finish() // Cerrar login para no volver atrás
+        // Pequeño delay para que se vea el mensaje de bienvenida
+        android.os.Handler().postDelayed({
+            val intent = Intent(this, Dashboard::class.java)
+            startActivity(intent)
+            finish() // Cerrar login para no volver atrás
+        }, 2000)
+    }
+
+    // Enum para tipos de notificación
+    enum class NotificationType {
+        SUCCESS, ERROR, WARNING, INFO, LOADING
+    }
+
+    // Función para mostrar notificaciones bonitas
+    private fun showBeautifulNotification(message: String, type: NotificationType) {
+        // Inflar el layout personalizado
+        val inflater = layoutInflater
+        val layout = inflater.inflate(
+            R.layout.custom_notification,
+            findViewById(R.id.custom_notification_container)
+        )
+
+        // Configurar los elementos de la notificación
+        val notificationText = layout.findViewById<TextView>(R.id.notification_text)
+        val notificationIcon = layout.findViewById<ImageView>(R.id.notification_icon)
+        val notificationProgress = layout.findViewById<android.widget.ProgressBar>(R.id.notification_progress)
+
+        notificationText.text = message
+
+        // Configurar según el tipo
+        when (type) {
+            NotificationType.SUCCESS -> {
+                notificationText.setTextColor(Color.parseColor("#4CAF50")) // Verde
+                notificationIcon.setImageResource(R.drawable.success) // Tu icono PNG
+                notificationIcon.setColorFilter(Color.parseColor("#4CAF50"))
+                notificationProgress.visibility = View.GONE
+                notificationIcon.visibility = View.VISIBLE
+            }
+            NotificationType.ERROR -> {
+                notificationText.setTextColor(Color.parseColor("#F44336")) // Rojo
+                notificationIcon.setImageResource(R.drawable.error) // Tu icono PNG
+                notificationIcon.setColorFilter(Color.parseColor("#F44336"))
+                notificationProgress.visibility = View.GONE
+                notificationIcon.visibility = View.VISIBLE
+            }
+            NotificationType.WARNING -> {
+                notificationText.setTextColor(Color.parseColor("#FF9800")) // Naranja
+                notificationIcon.setImageResource(R.drawable.warning) // Tu icono PNG
+                notificationIcon.setColorFilter(Color.parseColor("#FF9800"))
+                notificationProgress.visibility = View.GONE
+                notificationIcon.visibility = View.VISIBLE
+            }
+            NotificationType.INFO -> {
+                notificationText.setTextColor(Color.parseColor("#2196F3")) // Azul
+                notificationIcon.setImageResource(R.drawable.info) // Tu icono PNG
+                notificationIcon.setColorFilter(Color.parseColor("#2196F3"))
+                notificationProgress.visibility = View.GONE
+                notificationIcon.visibility = View.VISIBLE
+            }
+            NotificationType.LOADING -> {
+                notificationText.setTextColor(Color.parseColor("#D4AF37")) // Dorado
+                notificationProgress.visibility = View.VISIBLE
+                notificationIcon.visibility = View.GONE
+                notificationProgress.indeterminateTintList = android.content.res.ColorStateList.valueOf(Color.parseColor("#D4AF37"))
+            }
+        }
+
+        // Crear y mostrar el Toast personalizado
+        val toast = Toast(this)
+        toast.duration = when (type) {
+            NotificationType.LOADING -> Toast.LENGTH_SHORT
+            NotificationType.SUCCESS -> Toast.LENGTH_SHORT
+            else -> Toast.LENGTH_LONG
+        }
+        toast.setGravity(Gravity.TOP or Gravity.CENTER_HORIZONTAL, 0, 100)
+        toast.view = layout
+        toast.show()
     }
 }
