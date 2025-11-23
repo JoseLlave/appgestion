@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="#FFFFFF">
+
+    <!-- TÍTULO -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Nueva Publicidad"
+        android:textColor="#0F0F1A"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="20dp" />
+
+    <!-- CÓDIGO -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Código *"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="6dp" />
+
+    <EditText
+        android:id="@+id/edtCodigoPublicidadDialog"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:background="@drawable/edittext_border"
+        android:paddingStart="12dp"
+        android:textColor="#222222"
+        android:textSize="16sp"
+        android:hint="Ingrese código..."
+        android:textColorHint="#9E9E9E"
+        android:layout_marginBottom="16dp" />
+
+    <!-- NOMBRE PUBLICIDAD -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nombre de Publicidad *"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="6dp" />
+
+    <EditText
+        android:id="@+id/edtNombrePublicidadDialog"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:background="@drawable/edittext_border"
+        android:paddingStart="12dp"
+        android:textColor="#222222"
+        android:textSize="16sp"
+        android:hint="Ingrese nombre de publicidad..."
+        android:textColorHint="#9E9E9E"
+        android:layout_marginBottom="16dp" />
+
+    <!-- CLIENTE -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Cliente *"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="6dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+
+        <EditText
+            android:id="@+id/edtClientePublicidadDialog"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/edittext_border"
+            android:enabled="false"
+            android:paddingStart="12dp"
+            android:textColor="#222222"
+            android:textSize="16sp"
+            android:hint="Seleccione cliente..."
+            android:textColorHint="#9E9E9E" />
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/btnBuscarClienteDialog"
+            android:layout_width="55dp"
+            android:layout_height="55dp"
+            android:background="@drawable/lupa"
+            android:contentDescription="Buscar cliente"
+            android:scaleType="center"
+            android:padding="12dp"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <!-- DEPARTAMENTO -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Departamento *"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="6dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+
+        <EditText
+            android:id="@+id/edtDepartamentoPublicidadDialog"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/edittext_border"
+            android:enabled="false"
+            android:paddingStart="12dp"
+            android:textColor="#222222"
+            android:textSize="16sp"
+            android:hint="Seleccione departamento..."
+            android:textColorHint="#9E9E9E" />
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/btnBuscarDepartamentoDialog"
+            android:layout_width="55dp"
+            android:layout_height="55dp"
+            android:background="@drawable/lupa"
+            android:contentDescription="Buscar departamento"
+            android:scaleType="center"
+            android:padding="12dp"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <!-- ZONA -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Zona *"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="6dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+
+        <EditText
+            android:id="@+id/edtZonaPublicidadDialog"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/edittext_border"
+            android:enabled="false"
+            android:paddingStart="12dp"
+            android:textColor="#222222"
+            android:textSize="16sp"
+            android:hint="Seleccione zona..."
+            android:textColorHint="#9E9E9E" />
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/btnBuscarZonaDialog"
+            android:layout_width="55dp"
+            android:layout_height="55dp"
+            android:background="@drawable/lupa"
+            android:contentDescription="Buscar zona"
+            android:scaleType="center"
+            android:padding="12dp"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <!-- CALLE -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Calle de Ubicación *"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="6dp" />
+
+    <EditText
+        android:id="@+id/edtCallePublicidadDialog"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:background="@drawable/edittext_border"
+        android:paddingStart="12dp"
+        android:textColor="#222222"
+        android:textSize="16sp"
+        android:hint="Ingrese calle de ubicación..."
+        android:textColorHint="#9E9E9E"
+        android:layout_marginBottom="24dp" />
+
+    <!-- BOTONES -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnCancelarPublicidadDialog"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="55dp"
+            android:text="Cancelar"
+            android:textColor="#000000"
+            android:textSize="16sp"
+            android:background="@drawable/boton_dashboard"
+            android:layout_marginEnd="8dp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnGuardarPublicidadDialog"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="55dp"
+            android:text="Guardar"
+            android:textColor="#000000"
+            android:textSize="16sp"
+            android:background="@drawable/boton_dashboard"
+            android:layout_marginStart="8dp" />
+
+    </LinearLayout>
+
+</LinearLayout>

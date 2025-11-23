@@ -27,16 +27,16 @@
             android:name=".Dashboard"
             android:exported="false" />
         <activity
-            android:name=".Zonas"
+            android:name=".modules.zonas.Zonas"
             android:exported="false" />
         <activity
-            android:name=".Departamentos"
+            android:name=".modules.departamentos.Departamentos"
             android:exported="false" />
         <activity
-            android:name=".Clientes"
+            android:name=".modules.clientes.Clientes"
             android:exported="false" />
         <activity
-            android:name=".publicidad"
+            android:name=".modules.publicidad.Publicidad"
             android:exported="false" />
         <activity
             android:name=".MainActivity"
